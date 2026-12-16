@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Compass — Skill-Gap Analyser &amp; 12-Week Roadmap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">AI</span>
+        <div>
+          <h1>AI Career Compass</h1>
+          <p class="subtitle">Skill-gap analyser &amp; personal 12-week career roadmap</p>
+        </div>
+      </div>
+      <button id="loadSampleBtn" type="button" class="btn btn-secondary">Load Sample CV</button>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Column: Input -->
+    <section class="card input-panel" aria-labelledby="inputHeading">
+      <h2 id="inputHeading">1. Your Profile &amp; Target Role</h2>
+      <p class="muted">Paste your CV summary, coursework, or projects, select a target role, and generate your roadmap.</p>
+
+      <form id="compassForm" class="form-stack">
+        <div class="field">
+          <label for="targetRole">Target Career Path</label>
+          <select id="targetRole" required>
+            <option value="frontend">Frontend / Web Developer</option>
+            <option value="data">Junior Data Analyst</option>
+            <option value="backend">Backend / Java &amp; API Developer</option>
+            <option value="product">Associate Product / Tech Analyst</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cvFile">Optional: Upload `.txt` or `.md` CV</label>
+          <input id="cvFile" type="file" accept=".txt,.md,.csv" />
+        </div>
+
+        <div class="field">
+          <label for="cvText">CV / Skills / Experience &amp; Goals</label>
+          <textarea
+            id="cvText"
+            rows="9"
+            placeholder="Example: Final-year CS student experienced with HTML, CSS, JavaScript, Git, and basic SQL. Built a student event portal and looking to land a junior web developer role..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="weeklyHours">Study Availability (hours / week)</label>
+          <input id="weeklyHours" type="number" min="2" max="40" value="10" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Analyse Skills &amp; Generate Roadmap</button>
+      </form>
+    </section>
+
+    <!-- Right Column: Results -->
+    <section class="results-stack" aria-live="polite">
+      <div id="emptyState" class="card empty-state">
+        <h2>Ready to map your next 12 weeks</h2>
+        <p class="muted">
+          Enter your CV details on the left—or click <strong>Load Sample CV</strong>—to see your skill-gap score,
+          matched skills, missing skills, CV tips, and a week-by-week plan.
+        </p>
+      </div>
+
+      <div id="resultsPanel" class="hidden results-stack">
+        <!-- Summary Metrics -->
+        <div class="card">
+          <div class="results-header">
+            <div>
+              <span class="eyebrow">Career Match &amp; Readiness</span>
+              <h2 id="roleTitle">—</h2>
+            </div>
+            <div class="score-box">
+              <span id="readinessScore" class="score-number">0%</span>
+              <span class="score-label">Role Readiness</span>
+            </div>
+          </div>
+          <p id="roleSummary" class="muted"></p>
+
+          <div class="skills-columns">
+            <div>
+              <h3>Detected Strengths</h3>
+              <ul id="matchedSkills" class="tag-list"></ul>
+            </div>
+            <div>
+              <h3>Priority Skill Gaps</h3>
+              <ul id="missingSkills" class="tag-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- CV Improvement Tips -->
+        <div class="card">
+          <h2>2. CV &amp; Profile Improvement Tips</h2>
+          <ul id="cvTips" class="clean-list"></ul>
+        </div>
+
+        <!-- 12-Week Roadmap -->
+        <div class="card">
+          <div class="roadmap-header">
+            <div>
+              <h2>3. Personal 12-Week Roadmap</h2>
+              <p id="roadmapMeta" class="muted"></p>
+            </div>
+            <button id="downloadPlanBtn" type="button" class="btn btn-secondary">Download Plan (.md)</button>
+          </div>
+          <div id="roadmapGrid" class="roadmap-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AI Career Compass — Mini Project</span>
+      <span>Runs client-side on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
